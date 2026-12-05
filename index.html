@@ -1,122 +1,223 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Sanjay Singh</title>
-    <link rel="stylesheet" href="css\style.css">
-    <link rel="icon" href="favicon.ico">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Ubuntu&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#132e3c">
+  <meta name="description" content="Sanjay Singh combines Python, Data Science and Generative AI with Agile delivery leadership to help teams create customer value.">
+  <title>Sanjay Singh — Python, Data Science & Generative AI</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #edf6f8;
+      --muted: #aec2ca;
+      --surface: #193746;
+      --surface-raised: #204454;
+      --line: rgba(189, 221, 230, .15);
+      --accent: #83d5d2;
+      --accent-strong: #b2ebe5;
+      --page: #102a38;
+      --page-deep: #0b202c;
+      --content: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Ubuntu, system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
+    .site-header { position: absolute; inset: 0 0 auto; z-index: 2; }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-size: .95rem; font-weight: 750; letter-spacing: .04em; text-decoration: none; }
+    .nav-links { display: flex; gap: 28px; align-items: center; color: var(--muted); font-size: .9rem; }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover, .footer-links a:hover { color: var(--accent-strong); }
+    .nav-contact { border: 1px solid rgba(131,213,210,.5); border-radius: 999px; padding: 8px 15px; color: var(--accent-strong) !important; }
+    .hero {
+      position: relative; isolation: isolate; overflow: hidden;
+      min-height: 680px; display: grid; align-items: center;
+      padding: 128px 0 92px;
+      background: radial-gradient(ellipse at 82% 31%, rgba(78,154,162,.23), transparent 32%),
+                  radial-gradient(ellipse at 14% 92%, rgba(70,121,148,.20), transparent 34%),
+                  linear-gradient(145deg, #173d4b 0%, #102a38 58%, #0d2531 100%);
+    }
+    .hero::after { content: ""; position: absolute; z-index: -1; width: 420px; height: 420px; border: 1px solid rgba(131,213,210,.12); border-radius: 50%; right: max(-130px, calc((100vw - 1300px)/2)); top: 130px; box-shadow: 0 0 0 42px rgba(131,213,210,.025), 0 0 0 86px rgba(131,213,210,.02); }
+    .eyebrow { color: var(--accent); font-size: .76rem; font-weight: 750; letter-spacing: .18em; text-transform: uppercase; }
+    .hero-copy { max-width: 790px; }
+    h1 { max-width: 780px; margin: 20px 0 22px; font-size: clamp(3rem, 7.2vw, 6rem); line-height: 1.02; letter-spacing: -.065em; }
+    h1 span { color: var(--accent); }
+    .hero-lead { max-width: 630px; margin: 0; color: #c1d3da; font-size: clamp(1.05rem, 2vw, 1.25rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+    .button { display: inline-flex; justify-content: center; align-items: center; min-height: 48px; padding: 0 21px; border: 1px solid transparent; border-radius: 8px; background: linear-gradient(135deg, #87d9d4, #54aaa9); color: #0b2933; font-size: .92rem; font-weight: 750; text-decoration: none; transition: transform .18s ease, filter .18s ease; }
+    .button:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .button.secondary { border-color: var(--line); background: rgba(255,255,255,.035); color: var(--ink); }
+    .hero-note { display: flex; gap: 10px; align-items: center; margin-top: 58px; color: var(--muted); font-size: .85rem; }
+    .hero-note::before { content: ""; width: 34px; height: 1px; background: var(--accent); }
+    main { padding: 76px 0 90px; }
+    .intro { display: grid; grid-template-columns: .8fr 1.2fr; gap: 58px; padding: 4px 0 76px; align-items: start; }
+    h2 { margin: 8px 0 18px; font-size: clamp(1.85rem, 3vw, 2.7rem); line-height: 1.12; letter-spacing: -.04em; }
+    .intro p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+    .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
+    .principle { padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.025); }
+    .principle strong { display: block; margin-bottom: 5px; color: var(--accent-strong); font-size: .93rem; }
+    .principle span { display: block; color: var(--muted); font-size: .84rem; line-height: 1.5; }
+    .section { padding: 62px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 30px; }
+    .section-head h2 { margin-bottom: 0; }
+    .section-head p { max-width: 430px; margin: 0; color: var(--muted); font-size: .94rem; }
+    .cert-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .cert { display: flex; align-items: center; gap: 14px; min-height: 66px; padding: 14px 17px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: #dbe8ec; font-size: .92rem; }
+    .cert-mark { display: grid; width: 31px; height: 31px; flex: 0 0 31px; place-items: center; border-radius: 9px; background: rgba(131,213,210,.12); color: var(--accent); font-size: .85rem; }
+    .skill-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-card { min-height: 194px; padding: 23px; border: 1px solid var(--line); border-radius: 13px; background: linear-gradient(145deg, var(--surface), rgba(25,55,70,.74)); }
+    .skill-card h3 { margin: 0 0 15px; color: var(--accent-strong); font-size: 1rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { padding: 5px 9px; border-radius: 6px; background: rgba(7,24,33,.35); color: #c3d4da; font-size: .79rem; }
+    .contact { position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center; gap: 30px; margin-top: 20px; padding: clamp(28px, 5vw, 54px); border: 1px solid rgba(131,213,210,.22); border-radius: 18px; background: linear-gradient(120deg, #1d4855, #193746 72%); }
+    .contact::after { content: ""; position: absolute; width: 220px; height: 220px; border: 1px solid rgba(131,213,210,.12); border-radius: 50%; right: 17%; top: -150px; box-shadow: 0 0 0 27px rgba(131,213,210,.025), 0 0 0 55px rgba(131,213,210,.025); }
+    .contact-copy { position: relative; z-index: 1; max-width: 570px; }
+    .contact h2 { margin-bottom: 12px; }
+    .contact p { margin: 0; color: var(--muted); }
+    .contact .button { position: relative; z-index: 1; flex: 0 0 auto; }
+    footer { padding: 27px 0; background: var(--page-deep); color: var(--muted); font-size: .84rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .footer-links { display: flex; gap: 22px; }
+    .footer-links a { text-decoration: none; }
+    @media (max-width: 760px) {
+      .wrap { width: min(var(--content), calc(100% - 36px)); }
+      .nav { min-height: 68px; }
+      .nav-links { gap: 14px; font-size: .82rem; }
+      .nav-links a:not(.nav-contact) { display: none; }
+      .hero { min-height: 620px; padding: 112px 0 72px; }
+      .hero::after { width: 290px; height: 290px; top: 170px; right: -155px; }
+      .hero-note { margin-top: 42px; }
+      main { padding: 56px 0 66px; }
+      .intro { grid-template-columns: 1fr; gap: 10px; padding-bottom: 54px; }
+      .principles { grid-template-columns: 1fr; }
+      .principle { display: grid; grid-template-columns: 125px 1fr; gap: 10px; }
+      .section { padding: 48px 0; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 12px; }
+      .cert-grid { grid-template-columns: 1fr; }
+      .skill-groups { grid-template-columns: repeat(2, 1fr); }
+      .contact { align-items: flex-start; flex-direction: column; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: calc(100% - 32px); }
+      h1 { font-size: clamp(2.8rem, 14vw, 4.2rem); }
+      .skill-groups { grid-template-columns: 1fr; }
+      .skill-card { min-height: auto; }
+      .footer-links { flex-wrap: wrap; gap: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
-    <div class="top-container">
-        <img src="images/continuous.png" alt="continuous-img" height="70px">
-        <h1>Hi.I'm Sanje'.An <span>Agile</span> Enthusiast</h1>
-        <img class="top-cloud" src="images/continuous.png" alt="continuous-img" height="50px">
-        <img src="images/infinite.png" alt="agile-img" height="300px">
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top">SANJAY SINGH</a>
+      <div class="nav-links">
+        <a href="#approach">Approach</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#skills">Skills</a>
+        <a class="nav-contact" href="#contact">Get in touch</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="eyebrow">Python · Data Science · Generative AI</div>
+        <h1>Hi, I’m Sanjay.<br>I turn data &amp; AI into <span>impact</span>.</h1>
+        <p class="hero-lead">I bring Python, Data Science and Generative AI into the delivery mix, backed by over 15 years helping organisations turn complex challenges into customer value.</p>
+        <div class="hero-actions">
+          <a class="button" href="#contact">Let’s connect <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#approach">Explore my approach</a>
+        </div>
+        <div class="hero-note">Data and AI experience grounded in 15+ years of delivery leadership</div>
+      </div>
     </div>
+  </section>
 
-    <div class="bottom-text">
-        <h2>For over 15 years I've been helping organisations deliver value in ever more challenging market conditions.</h2>
-        <h3>● Customer satisfaction is prioritized.
-            ● Emphasis is placed on delivering end products rather than intermediate artifacts.
-            ● Iterative working approach with prompt feedback loops.
-            ● Ceremonies and documentation are deemed necessary and sufficient.
-            ● Change is expected and embraced.
-            ● Waste or overheads are eliminated.
-            ● Concurrent work is favored over consecutive work.
-            ● Quality is emphasized from the early stages of the project.
-            ● Independent silos of practice, knowledge, or control are minimized.
-            ● Continuous improvement and introspection are encouraged. ● Coaching, mentoring and training </h3>
+  <main class="wrap">
+    <section class="intro" id="approach">
+      <div>
+        <div class="eyebrow">How I work</div>
+        <h2>Better outcomes, built together.</h2>
+      </div>
+      <div>
+        <p>Agile is a way of thinking: a commitment to learning, adapting and delivering value with people. The right practices depend on the team and the challenge. The principles stay practical and human.</p>
+        <div class="principles">
+          <div class="principle"><strong>Start with people</strong><span>Make customer satisfaction and team collaboration visible in every decision.</span></div>
+          <div class="principle"><strong>Learn by delivering</strong><span>Work in short cycles, share outcomes early and use feedback to guide the next step.</span></div>
+          <div class="principle"><strong>Keep improving</strong><span>Welcome change, build quality in and remove friction as a team.</span></div>
+        </div>
+      </div>
+    </section>
 
-        <h5>Agile isn't a methodology or process on its own, but instead, it's a way of thinking and a broad term encompassing numerous frameworks and practices that uphold common principles and values. Regardless of the methodologies utilized, organizations or teams that triumph in adopting Agile practices share numerous characteristics.</h5>
+    <section class="section" id="credentials">
+      <div class="section-head">
+        <div><div class="eyebrow">Learning & credentials</div><h2>Certifications</h2></div>
+        <p>A broad foundation across Agile delivery, cloud platforms, service management and enterprise technology.</p>
+      </div>
+      <div class="cert-grid">
+        <div class="cert"><span class="cert-mark" aria-hidden="true">✳</span>Certified SAFe 5 Agilist</div>
+        <div class="cert"><span class="cert-mark" aria-hidden="true">✳</span>Certified SAFe 5 Product Owner / Product Manager</div>
+        <div class="cert"><span class="cert-mark" aria-hidden="true">A</span>Certified AWS Solutions Architect</div>
+        <div class="cert"><span class="cert-mark" aria-hidden="true">G</span>Google Cloud Platform Business Professional</div>
+        <div class="cert"><span class="cert-mark" aria-hidden="true">O</span>Certified Oracle Database Administrator</div>
+        <div class="cert"><span class="cert-mark" aria-hidden="true">S</span>Sun Certified System Administrator</div>
+        <div class="cert"><span class="cert-mark" aria-hidden="true">S</span>Salesforce Administrator</div>
+        <div class="cert"><span class="cert-mark" aria-hidden="true">S</span>Certified SWIFT Security Officer</div>
+        <div class="cert"><span class="cert-mark" aria-hidden="true">P</span>Project Management Professional (PMP) training</div>
+        <div class="cert"><span class="cert-mark" aria-hidden="true">↗</span>Azure Fundamentals training</div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-head">
+        <div><div class="eyebrow">Experience across teams & technology</div><h2>Skills</h2></div>
+        <p>Connecting delivery practices, people and platforms to help work move forward.</p>
+      </div>
+      <div class="skill-groups">
+        <article class="skill-card"><h3>Agile & delivery</h3><div class="tags"><span class="tag">Scrum</span><span class="tag">Kanban</span><span class="tag">Lean</span><span class="tag">Change management</span><span class="tag">Service management</span></div></article>
+        <article class="skill-card"><h3>Leadership & collaboration</h3><div class="tags"><span class="tag">Cross-functional leadership</span><span class="tag">Stakeholder management</span><span class="tag">Risk management</span><span class="tag">Coaching</span></div></article>
+        <article class="skill-card"><h3>Planning & observability</h3><div class="tags"><span class="tag">Jira</span><span class="tag">Confluence</span><span class="tag">Trello</span><span class="tag">Grafana</span><span class="tag">New Relic</span></div></article>
+        <article class="skill-card"><h3>Cloud & infrastructure</h3><div class="tags"><span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">Google Cloud</span><span class="tag">Kubernetes</span><span class="tag">Terraform</span></div></article>
+        <article class="skill-card"><h3>Engineering & operations</h3><div class="tags"><span class="tag">Git</span><span class="tag">Jenkins</span><span class="tag">Docker</span><span class="tag">L1 / L2 / L3 support</span></div></article>
+        <article class="skill-card"><h3>Data Science, Python & Generative AI</h3><div class="tags"><span class="tag">Data Science</span><span class="tag">Python</span><span class="tag">Generative AI</span></div></article>
+        <article class="skill-card"><h3>Enterprise platforms</h3><div class="tags"><span class="tag">Oracle DB</span><span class="tag">Salesforce</span><span class="tag">SWIFT</span></div></article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-copy">
+        <div class="eyebrow">Get in touch</div>
+        <h2>Let’s make delivery work better.</h2>
+        <p>If you’re passionate about Agile and helping teams deliver, I’d love to compare notes and share ideas.</p>
+      </div>
+      <a class="button" href="mailto:ssingh21@gmail.com">Contact Sanjay <span aria-hidden="true">↗</span></a>
+    </section
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> Sanjay Singh</span>
+      <nav class="footer-links" aria-label="Social links">
+        <a href="https://www.linkedin.com/in/sanjay-singh-a0919818/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer">Twitter</a>
+      </nav>
     </div>
-
-
-    <div class="middle-container">
-        <img src="images/continuous.png" alt="continuous-img" height="50px">
-        <h2>Certifications.</h2>
-        <img src="images/continuous.png" alt="continuous-img" height="30px">
-        <img class="icon-img" src="images/star-medal.png" alt="skill-icon">
-        <h4>Certified SaFe 5 Agilist</h4>
-        <h4>Certified SaFe 5 Product Owner/Product Manager</h4>
-        <h4>Certified AWS Solution Architect</h4>
-        <h4>Certified Google Cloud Platform Business Professional</h4>
-        <h4>Completed Training on Azure Fundamentals</h4>
-        <h4>Certified Oracle Database Admin</h4>
-        <h4>Sun Certified System Administrator</h4>
-        <h4>Salesforce Administrator</h4>
-        <h4>Certified SWIFT Security Officer</h4>
-        <h4>Trained Project Management Professional (PMP)</h4>
-
-    </div>
-
-    <div class="middle-container">
-        <img src="images/continuous.png" alt="continuous-img" height="40px">
-        <h2>Skills.</h2>
-        <img src="images/continuous.png" alt="continuous-img" height="20px">
-        <img class="icon-img" src="images/adaptation.png" alt="skill-icon">
-        <table class="center">
-            <tbody>
-                <tr>
-                    <td>Agile Methodologies (SCRUM/Kanban/Lean)</td>
-                    <td>Python </td>
-                </tr>
-                <tr>
-                    <td>Stakeholder Management</td>
-                    <td>Oracle DB</td>
-                </tr>
-                <tr>
-                    <td>Risk Management</td>
-                    <td>Salesforce Administrator</td>
-                </tr>
-                <tr>
-                    <td>Jira/Confluence/Trello</td>
-                    <td>Grafana/Newrelic</td>
-                </tr>
-                <tr>
-                    <td>Cross Functional Team Leadership</td>
-                    <td>Kubernetes/Terraform</td>
-                </tr>
-                <tr>
-                    <td>Service Management</td>
-                    <td>Git/Jenkins/Docker</td>
-                </tr>
-                <tr>
-                    <td>L1/L2/L3 Support </td>
-                    <td>AWS/Azure/Google Cloud</td>
-                </tr>
-                <tr>
-                    <td>Change Management </td>
-                    <td>SWIFT</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
-
-    <div class="middle-container">
-        <img src="images/continuous.png" alt="continuous-img" height="30px">
-        <h2>Get In Touch</h2>
-        <img src="images/continuous.png" alt="continuous-img" height="20px">
-        <img class="icon-img" src="images/location.png" alt="location-icon">
-        <h3>If you're passionate about Agile and delivery.</h3>
-        <h3>let's connect! I'd love to chat with you about best practices and tips for successful project delivery using Agile methodology.</h3>
-        <a class="btn" href="mailto:ssingh21@gmail.com">CONTACT ME</a>
-    </div>
-
-
-
-<div class="bottom-container">
-  <a class="footer-link" href="https://www.linkedin.com/in/sanjay-singh-a0919818/">LinkedIn</a>
-  <a class="footer-link" href="https://twitter.com/">Twitter</a>
-  <a class="footer-link" href="https://www.google.com/">Website</a>
-  <p>© 2019 Sanjay Singh.</p>
-</div>
-
+  </footer>
 </body>
 </html>
